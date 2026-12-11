@@ -62,3 +62,7 @@ construct individual fixed effects or fabricated individual differences.
 For a fixed assignment, covariates and identified support, fits and contrasts
 are linear in the outcomes and weights depend on counts and covariates. Deletion
 or reassignment can change the relevant support and weights, which are recomputed.
+
+## Common adoption (December 2026 update)
+
+Common adoption now uses the all-period state-year regression and integrated evaluation points described in [COMPARATOR_VERSION.md](COMPARATOR_VERSION.md). The ATT(s,t) formulas above apply to staggered adoption. Deletions retain the original analysis rule, re-estimate the supported nuisance model, and recompute weights. Native analytic aggregate covariance remains unsupported.
