@@ -18,3 +18,6 @@ jobs:
       - run: R CMD INSTALL .
         shell: bash
       - run: Rscript tests/readme.R
+      - run: Rscript tests/install_smoke.R
+      - run: Rscript tests/process_isolation.R
+      - run: Rscript tests/upstream_20261211.R

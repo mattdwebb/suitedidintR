@@ -116,6 +116,12 @@
       }
     }
   }
+  # Keep the full-assignment aggregation during deletion, including after a
+  # staggered cohort disappears. A fresh single-cohort call selects common.
+  adoption <- if(is.null(z$adoption)) "auto" else z$adoption
+  common <- adoption=="common" || (adoption=="auto" && length(unique(a[a>0]))==1L)
+  if(kind=="didint" && common)
+    return(.suite_common(z,a,active,ccc,means,xm,slopes,slope_null))
   records <- list()
   for (g in cohorts) {
     if (!any(z$times < g)) next
@@ -164,7 +170,7 @@
   st$normalized_weight <- st$target_weight / sum(st$target_weight)
   estimate <- sum(st$estimate * st$normalized_weight)
   if (!is.finite(estimate)) .suite_error("NUMERICAL_FAILURE", "nonfinite estimate")
-  list(estimate = estimate, att_st = st,
+  list(estimate = estimate, att_st = st, adoption="staggered",
        cells_eligible=sum(vapply(active[a[active]>0],function(i) sum(z$times>=a[i]),integer(1))), support=st[c("cluster","g","t","control_count")])
 }
 
@@ -257,7 +263,8 @@
                        inference = "point", assignments = NULL, reps = 999L,
                        seed = 0L, exact = FALSE, null = 0, kind, ccc = "int",
                        weights = NULL, control_group = "never",
-                       weighting = "both", aggregation_weights = "post") {
+                       weighting = "both", aggregation_weights = "post", adoption="auto") {
+  adoption <- match.arg(adoption,c("auto","common","staggered"))
   aggregation_weights <- match.arg(aggregation_weights,c("post","comparison"))
   if (!is.null(weights) || control_group != "never" || weighting != "both")
     .suite_error("UNSUPPORTED", "only unweighted observations, never controls, weighting=both")
@@ -274,6 +281,7 @@
     .suite_error("UNSUPPORTED", "randomization currently supports zero sharp null only")
   z <- .suite_prepare(data, outcome, time, cluster, gvar, treatment, covariates, unit, data_mode)
   z$aggregation_weights <- aggregation_weights
+  z$adoption <- adoption
   core <- .suite_core(z, z$a, kind, ccc)
   out <- c(core, list(status = "PASS", estimator = kind,
     estimator_version = if (kind == "undid") "3.0.2.9000" else "0.1.0",
@@ -309,6 +317,10 @@
            hits = hits, draws = B, statistics = values)
     }
     if ("ri_beta" %in% inference) out$ri_beta <- tail(beta, core$estimate)
+  }
+  if(kind=="didint" && core$adoption=="common") {
+    out$target_label <- "Common-adoption group-period regression ATT"
+    out$weighting_scheme <- "group-period observation counts"
   }
   out
 }

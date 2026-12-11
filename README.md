@@ -112,3 +112,7 @@ From a source checkout, run `R CMD INSTALL .` followed by
 source is [school_policy.R](inst/examples/school_policy.R).
 
 Current candidate checks: [release validation](RELEASE_VALIDATION.md).
+
+## Current upstream compatibility
+
+Common adoption now matches Eric Jamieson’s DiDInt.jl 0.12.0 development calculation: a weighted state-year regression uses all pre-treatment periods, with treated-population standardization for integrated covariates. Staggered-adoption jackknives retain the original aggregation if a cohort disappears. [Definition, deletion rules, and independent numerical checks](COMPARATOR_VERSION.md).

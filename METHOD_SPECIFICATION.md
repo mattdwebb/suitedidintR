@@ -2,6 +2,9 @@
 
 `suite_didint()` uses absorbing cluster-level adoption and never-treated controls.
 First-treatment dates are constant within cluster; zero means never treated.
+Common adoption uses the all-period state-year regression described in the final
+section below. The state-time comparison formulas in the following sections
+apply to staggered adoption.
 For a cohort adopting at g, its baseline is the last observed calendar period
 before g. A candidate state-time effect needs observations for the treated state
 at both that baseline and the post-treatment period.
@@ -62,3 +65,7 @@ construct individual fixed effects or fabricated individual differences.
 For a fixed assignment, covariates and identified support, fits and contrasts
 are linear in the outcomes and weights depend on counts and covariates. Deletion
 or reassignment can change the relevant support and weights, which are recomputed.
+
+## Common adoption (December 2026 update)
+
+Common adoption now uses the all-period state-year regression and integrated evaluation points described in [COMPARATOR_VERSION.md](COMPARATOR_VERSION.md). The ATT(s,t) formulas above apply to staggered adoption. Deletions retain the original analysis rule, re-estimate the supported nuisance model, and recompute weights. Native analytic aggregate covariance remains unsupported.

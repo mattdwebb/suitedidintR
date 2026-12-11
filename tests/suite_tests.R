@@ -2,6 +2,7 @@
 kind <- "didint"
 if (file.exists("R/suite_engine.R")) {
   source("R/ri_keys.R")
+  source("R/common_adoption.R")
   source("R/suite_engine.R")
   source(paste0("R/suite_", kind, ".R"))
   fit <- get(paste0("suite_", kind))
@@ -89,7 +90,11 @@ ok(!anyDuplicated(as.data.frame(e$assignments)))
 single <- d; single$g[single$s == 2] <- 0
 sj <- run(single, inference = "jackknife")$jackknife
 ok(sj$status=="PASS" && sj$df==7 && is.finite(sj$p_value))
-physical <- vapply(sort(unique(single$s)),function(i) run(single[single$s!=i,])$estimate,numeric(1))
+physical <- vapply(sort(unique(single$s)),function(i) {
+  # Preserve the parent staggered analysis when a cohort disappears.
+  if(kind=="didint") run(single[single$s!=i,],adoption="staggered")$estimate
+  else run(single[single$s!=i,])$estimate
+},numeric(1))
 equal(unname(sj$delete_estimates),physical)
 single$g <- ifelse(single$s==1,3,0)
 only <- run(single,inference="jackknife")$jackknife
