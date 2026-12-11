@@ -112,3 +112,7 @@ From a source checkout, run `R CMD INSTALL .` followed by
 source is [school_policy.R](inst/examples/school_policy.R).
 
 Current candidate checks: [release validation](RELEASE_VALIDATION.md).
+
+## Current upstream compatibility
+
+The December 2026 audit verifies ATT and complete cluster-jackknife agreement with Eric Jamieson’s published DiDInt.jl v0.11.0. His newer, unreleased main branch changes the common-adoption estimator to use all pre-treatment periods; this package retains the documented last-pre-period definition. [Comparison settings, evidence, and the distinction](COMPARATOR_VERSION.md).
