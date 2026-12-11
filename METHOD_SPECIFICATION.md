@@ -2,6 +2,9 @@
 
 `suite_didint()` uses absorbing cluster-level adoption and never-treated controls.
 First-treatment dates are constant within cluster; zero means never treated.
+Common adoption uses the all-period state-year regression described in the final
+section below. The state-time comparison formulas in the following sections
+apply to staggered adoption.
 For a cohort adopting at g, its baseline is the last observed calendar period
 before g. A candidate state-time effect needs observations for the treated state
 at both that baseline and the post-treatment period.
