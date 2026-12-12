@@ -1,3 +1,7 @@
 export(suite_didint)
+export(prepare_didint)
+export(evaluate_didint)
+export(delete_didint)
 importFrom(stats,ave)
 importFrom(stats,weighted.mean)
+importFrom(stats,setNames)
