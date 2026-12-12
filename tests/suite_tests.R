@@ -4,6 +4,7 @@ if (file.exists("R/suite_engine.R")) {
   source("R/ri_keys.R")
   source("R/common_adoption.R")
   source("R/suite_engine.R")
+  source("R/prepared_engine.R")
   source(paste0("R/suite_", kind, ".R"))
   fit <- get(paste0("suite_", kind))
 } else fit <- getExportedValue(if(kind=="undid") "suiteundidR" else "suitedidintR", paste0("suite_", kind))
